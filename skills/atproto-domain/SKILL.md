@@ -82,6 +82,8 @@ For full DID document examples (`did:plc` and `did:web`), see **`references/did-
 
 ## Handle Resolution
 
+> **Warning: this plugin is deprecated, and earlier versions of this section left out a mandatory check.** Resolving a handle to a DID is only half of the lookup. The DID document must also claim the handle. Without that check, anyone can point a handle at another person's account. Follow the official specs: https://atproto.com/specs/handle and https://atproto.com/specs/oauth.
+
 Three methods, in priority order:
 
 1. **Bluesky API** — `GET https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle={handle}` — works everywhere, use as primary
@@ -89,6 +91,12 @@ Three methods, in priority order:
 3. **HTTP well-known** — `GET https://{handle}/.well-known/atproto-did` — fails for DNS-based custom domain handles
 
 For most implementations, method 1 is sufficient. Use methods 2-3 as fallbacks for self-hosted or offline-first scenarios.
+
+None of the three methods proves that the handle belongs to the account. Verify it after every resolution, before trusting or displaying the handle and before starting OAuth:
+
+1. Resolve the DID to its DID document.
+2. Take the first syntactically valid `at://` handle in `alsoKnownAs`.
+3. Compare it with the input handle, both lowercase. If they differ or there is none, treat the handle as invalid.
 
 ## PDS and Auth Server Discovery
 
