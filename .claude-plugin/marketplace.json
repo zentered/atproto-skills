@@ -1,7 +1,7 @@
 {
   "name": "atproto-skills-marketplace",
   "metadata": {
-    "description": "AT Protocol (Bluesky) skills for Claude Code"
+    "description": "DEPRECATED: use the official docs at https://atproto.com/docs. AT Protocol (Bluesky) skills for Claude Code"
   },
   "owner": {
     "name": "Zentered",
@@ -10,8 +10,8 @@
   "plugins": [
     {
       "name": "atproto-skills",
-      "description": "Skills for building on the AT Protocol (Bluesky) — OAuth, identity, and more.",
-      "version": "0.1.0",
+      "description": "DEPRECATED: use the official docs at https://atproto.com/docs. Skills for building on the AT Protocol (Bluesky) — OAuth, identity, and more.",
+      "version": "0.2.0",
       "source": "./",
       "author": {
         "name": "Zentered",

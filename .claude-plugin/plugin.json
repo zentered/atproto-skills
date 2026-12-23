@@ -1,7 +1,7 @@
 {
   "name": "atproto-skills",
-  "description": "Skills for building on the AT Protocol (Bluesky) — OAuth, identity, and more.",
-  "version": "0.1.0",
+  "description": "DEPRECATED: use the official docs at https://atproto.com/docs. Skills for building on the AT Protocol (Bluesky) — OAuth, identity, and more.",
+  "version": "0.2.0",
   "author": {
     "name": "Zentered",
     "email": "hi@zentered.co",

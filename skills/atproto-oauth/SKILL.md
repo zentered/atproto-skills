@@ -13,6 +13,8 @@ Generic OAuth libraries will not work. Mandatory DPoP, PAR, decentralized discov
 
 Identity resolution (handle → DID → PDS → auth server) is covered by the **atproto-domain** skill. This skill starts after the auth server has been discovered.
 
+When the login starts from a handle, the DID document must claim that handle before the flow starts. The [OAuth spec](https://atproto.com/specs/oauth) requires this check. When the login starts from a DID, a handle read from the DID document must resolve back to the same DID before the app shows or stores it. See "Handle Resolution" in **atproto-domain**.
+
 ## The Flow
 
 ```
@@ -78,6 +80,8 @@ POST to token endpoint with `grant_type=authorization_code`, the auth code, `red
 
 **After receiving tokens, verify `sub`** — the DID in the token response MUST match the DID resolved during identity resolution. This prevents authorization-to-wrong-account attacks.
 
+When the login starts from a server URL, there is no DID to compare. Resolve `sub` to its DID document, then to its PDS and auth server. That issuer MUST match the one that returned the token. Otherwise a malicious server can return another person's DID.
+
 ### 7. Resource Requests
 
 ```
@@ -141,6 +145,7 @@ For deployed apps, the `client_id` must be a publicly reachable HTTPS URL servin
 10. **`login_hint` should be the identifier the user entered** — Pass the exact handle or DID the user typed (e.g. `patrickheneise.com` or `did:plc:...`) as `login_hint` in the PAR request. The spec recommends this so the sign-in form matches what the user typed. Store the resolved DID as the account identifier.
 11. **Client metadata unreachable (production only)** — for non-localhost clients, if the auth server can't fetch the `client_id` URL, the entire flow fails silently. This does not apply to `http://localhost` clients, which use virtual metadata.
 12. **Missing COOKIE_SECRET** — session cookies require an HMAC signing key. Without it, post-OAuth session creation fails even if the OAuth flow itself succeeds.
+13. **Unverified handle** — the `sub` check does not cover this. A handle that points at another person's DID passes it, because `sub` matches that DID. Check that the DID document claims the handle. A handle read from a DID document must resolve back to the same DID.
 
 ## Additional Resources
 
