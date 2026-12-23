@@ -33,7 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **atproto-domain**: added the mandatory check that the DID document claims the handle
+- **atproto-domain**: added the mandatory check that the DID document claims the handle and that the handle resolves back to the DID
+- **atproto-oauth**: added the handle check to the prerequisites and pitfalls
 - **atproto-lexicon**: corrected the DNS authority example — `_lexicon.<authority>` drops the NSID's name segment (`_lexicon.myapp.dev`, not `_lexicon.thing.myapp.dev`)
 - **atproto-oauth**: removed incorrect claim that ngrok is required for local development
 - **atproto-oauth**: removed incorrect claim that auth server must reach client metadata URL (localhost uses virtual metadata)

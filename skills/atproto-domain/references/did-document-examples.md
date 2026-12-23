@@ -29,7 +29,7 @@ Resolved via `https://plc.directory/{did}`:
 
 ### Key Fields
 
-- `alsoKnownAs` — contains the `at://` URI with the current handle
+- `alsoKnownAs` — contains the `at://` URI with the claimed handle; trust it only after the handle resolves back to this DID
 - `verificationMethod` — signing keys for the account (used to verify repo commits)
 - `service[#atproto_pds]` — the PDS endpoint; this is where authenticated XRPC requests go
 

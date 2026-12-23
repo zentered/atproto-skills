@@ -98,6 +98,10 @@ None of the three methods proves that the handle belongs to the account. Verify 
 2. Take the first syntactically valid `at://` handle in `alsoKnownAs`.
 3. Compare it with the input handle, both lowercase. If they differ or there is none, treat the handle as invalid.
 
+When the lookup starts from a DID (stored user, `sub`, record author), check the other direction: take the claimed handle from `alsoKnownAs`, resolve it, and treat it as invalid unless it returns the same DID. Anyone can write any handle into their own DID document.
+
+If the DID document or the handle cannot be fetched, the handle is unverified. Do not display it or start OAuth with it.
+
 ## PDS and Auth Server Discovery
 
 ### PDS Discovery
