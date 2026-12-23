@@ -3,7 +3,7 @@
 > [!WARNING]
 > **Deprecated.** This plugin gets no further updates. Use the official [AT Protocol docs](https://atproto.com/docs) instead.
 >
-> **Known safety gap:** in version 0.1.0, the "Handle Resolution" section of the `atproto-domain` skill leaves out a mandatory check, and the `atproto-oauth` skill does not mention it. After a handle resolves to a DID, the DID document must claim the same handle. Without that check, anyone can point a handle at another person's account. Check code that was written with this skill. See the [handle spec](https://atproto.com/specs/handle) and the [OAuth spec](https://atproto.com/specs/oauth).
+> **Known safety gap:** in version 0.1.0, the "Handle Resolution" section of the `atproto-domain` skill leaves out a mandatory check, and the `atproto-oauth` skill does not mention it. After a handle resolves to a DID, the DID document must claim the same handle. Without that check, anyone can point a handle at another person's account. The reverse also applies: a handle read from a DID document must resolve back to the same DID, or an account can show a handle that it does not own. Check code that was written with this skill. See the [handle spec](https://atproto.com/specs/handle) and the [OAuth spec](https://atproto.com/specs/oauth).
 >
 > Replacements:
 >
